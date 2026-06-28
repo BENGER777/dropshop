@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-4xl font-black mb-8 gradient-text slide-in">Лента луков</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {% for post in posts %}
+        <div class="bg-gray-900 rounded-2xl overflow-hidden card-hover border border-gray-800 slide-in">
+            <img src="{{ post.image_url or 'https://via.placeholder.com/400x400/1a1a1a/fff?text=DROP' }}" 
+                 alt="Лук" class="w-full h-80 object-cover">
+            <div class="p-4">
+                <p class="text-sm text-purple-400">@{{ post.username }}</p>
+                <p class="mt-2">{{ post.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <h2 class="text-3xl font-black mb-6 gradient-text">🔥 Групповые покупки</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {% for gb in group_buys %}
+        <div class="bg-gradient-to-br from-purple-900/50 to-pink-900/50 rounded-2xl p-6 border border-purple-500/30 card-hover">
+            <h3 class="text-xl font-bold">{{ gb.name }}</h3>
+            <p class="text-3xl font-black mt-2">{{ gb.price }} ₽</p>
+            <p class="text-green-400 mt-1">Скидка: {{ (2 * (gb.participants_count - 1)) if gb.participants_count > 1 else 0 }}%</p>
+            <p class="text-sm mt-2">👥 {{ gb.participants_count }}/6 участников</p>
+            <a href="/group_buy/{{ gb.id }}" class="block mt-4 bg-purple-600 text-center py-2 rounded-lg neon-btn">Присоединиться</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2 class="text-3xl font-black mb-6 gradient-text">🛍 Рекомендации</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {% for product in products %}
+        <a href="/product/{{ product.id }}" class="bg-gray-900 rounded-xl overflow-hidden card-hover border border-gray-800">
+            <div class="h-40 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center text-4xl">
+                👟
+            </div>
+            <div class="p-3">
+                <p class="text-xs text-purple-400">{{ product.type }}</p>
+                <p class="font-bold text-sm">{{ product.name }}</p>
+                <p class="text-lg font-black">{{ product.price }} ₽</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

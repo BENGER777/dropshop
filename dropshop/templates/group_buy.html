@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 py-12">
+    <div class="bg-gradient-to-br from-purple-900/50 to-pink-900/50 rounded-2xl p-8 border border-purple-500/30">
+        <h1 class="text-3xl font-black gradient-text">Групповая покупка</h1>
+        <h2 class="text-2xl font-bold mt-4">{{ gb.name }}</h2>
+        
+        <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="bg-black/50 rounded-xl p-4">
+                <p class="text-sm text-gray-400">Обычная цена</p>
+                <p class="text-2xl font-bold line-through">{{ gb.price }} ₽</p>
+            </div>
+            <div class="bg-black/50 rounded-xl p-4">
+                <p class="text-sm text-gray-400">Со скидкой</p>
+                <p class="text-3xl font-black text-green-400">{{ final_price }} ₽</p>
+            </div>
+        </div>
+        
+        <div class="mt-6">
+            <p class="text-sm text-gray-400">Текущая скидка</p>
+            <p class="text-5xl font-black gradient-text">{{ discount }}%</p>
+        </div>
+        
+        <div class="mt-6">
+            <p class="text-sm text-gray-400">Участники ({{ gb.participants_count }}/6)</p>
+            <div class="flex flex-wrap gap-2 mt-2">
+                {% for p in participants %}
+                <span class="px-3 py-1 bg-purple-600 rounded-full text-sm">@{{ p.username }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="mt-6">
+            <p class="text-sm text-gray-400">Шкала скидок</p>
+            <div class="grid grid-cols-6 gap-2 mt-2 text-xs text-center">
+                <div class="bg-black/50 rounded p-2">1👤 0%</div>
+                <div class="bg-black/50 rounded p-2">2👤 2%</div>
+                <div class="bg-black/50 rounded p-2">3👤 4%</div>
+                <div class="bg-black/50 rounded p-2">4👤 6%</div>
+                <div class="bg-black/50 rounded p-2">5👤 8%</div>
+                <div class="bg-black/50 rounded p-2">6👤 10%</div>
+            </div>
+        </div>
+        
+        {% if session.user_id and gb.participants_count < 6 and gb.status == 'active' %}
+        <a href="/join_group_buy/{{ gb.id }}" class="block w-full mt-8 bg-purple-600 text-center py-4 rounded-lg font-bold text-lg neon-btn transition">
+            🔥 Присоединиться к покупке
+        </a>
+        {% elif gb.status != 'active' %}
+        <p class="mt-8 text-center text-gray-400">Групповая покупка завершена</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

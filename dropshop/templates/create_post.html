@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-20">
+    <h1 class="text-4xl font-black mb-8 gradient-text text-center">Новый лук</h1>
+    <form method="POST" class="bg-gray-900 rounded-2xl p-8 border border-gray-800">
+        <div class="mb-4">
+            <label class="block text-sm mb-2">Ссылка на фото</label>
+            <input type="text" name="image_url" placeholder="https://example.com/photo.jpg" class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 focus:border-purple-500 outline-none transition">
+        </div>
+        <div class="mb-6">
+            <label class="block text-sm mb-2">Описание</label>
+            <textarea name="description" rows="3" class="w-full bg-black border border-gray-700 rounded-lg px-4 py-3 focus:border-purple-500 outline-none transition"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-purple-600 py-3 rounded-lg font-bold hover:bg-purple-700 neon-btn transition">Опубликовать</button>
+    </form>
+</div>
+{% endblock %}
